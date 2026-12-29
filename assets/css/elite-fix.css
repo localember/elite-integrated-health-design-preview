@@ -1,0 +1,4 @@
+/* Scoped Site Check fixes. The approved elite-apex.css file is unchanged. */
+/* #03649f on the hero-beam blend #bdd7e6 is 4.21:1. --blue-deeper #024e7d is 5.87:1. */
+#who-this-helps > .wrap > .sec-head > .eyebrow{color:var(--blue-deeper)}
+.ip-hero__copy h1.h1-tuned{font-size:clamp(var(--h1-m),4vw,var(--h1-d))}
