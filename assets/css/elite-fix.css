@@ -4,13 +4,13 @@
    Roboto italic over Arial Italic is 97.17%.
    Roboto Slab 500 over Arial is 106.38%. Slab 700/800 over Arial Bold are 100.06% and 100.37%.
    The old xAvg ratio made Arial about 19% too wide and reflowed the prose. */
-@font-face{font-family:"Roboto Fallback";src:local("Arial");font-style:normal;font-weight:400;size-adjust:100.03%}
-@font-face{font-family:"Roboto Fallback";src:local("Arial Italic");font-style:italic;font-weight:400;size-adjust:97.17%}
-@font-face{font-family:"Roboto Fallback";src:local("Arial");font-style:normal;font-weight:500;size-adjust:100.91%}
-@font-face{font-family:"Roboto Fallback";src:local("Arial Bold");font-style:normal;font-weight:700;size-adjust:95.18%}
-@font-face{font-family:"Roboto Slab Fallback";src:local("Arial");font-style:normal;font-weight:500;size-adjust:106.38%}
-@font-face{font-family:"Roboto Slab Fallback";src:local("Arial Bold");font-style:normal;font-weight:700;size-adjust:100.06%}
-@font-face{font-family:"Roboto Slab Fallback";src:local("Arial Bold");font-style:normal;font-weight:800;size-adjust:100.37%}
+@font-face{font-family:"Roboto Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:normal;font-weight:400;size-adjust:100.03%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
+@font-face{font-family:"Roboto Fallback";src:local("Arial Italic"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:italic;font-weight:400;size-adjust:97.17%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
+@font-face{font-family:"Roboto Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:normal;font-weight:500;size-adjust:100.91%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
+@font-face{font-family:"Roboto Fallback";src:local("Arial Bold"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:normal;font-weight:700;size-adjust:95.18%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
+@font-face{font-family:"Roboto Slab Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:normal;font-weight:500;size-adjust:106.38%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
+@font-face{font-family:"Roboto Slab Fallback";src:local("Arial Bold"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:normal;font-weight:700;size-adjust:100.06%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
+@font-face{font-family:"Roboto Slab Fallback";src:local("Arial Bold"),local("Helvetica"),local("Liberation Sans"),local("DejaVu Sans");font-style:normal;font-weight:800;size-adjust:100.37%;ascent-override:92.77%;descent-override:24.41%;line-gap-override:0%}
 :root{
   --head:"Roboto Slab","Roboto Slab Fallback","Outfit",system-ui,-apple-system,sans-serif;
   --text:"Roboto","Roboto Fallback","DM Sans",system-ui,-apple-system,sans-serif
@@ -20,16 +20,19 @@
 .ip-hero__copy h1{text-wrap:balance}
 /* Rule 5 only. Unused unless one word is wider than the hero column at 34px. */
 .ip-hero__copy h1.h1-step{font-size:clamp(var(--h1-floor),4vw,var(--h1-cap))}
-/* Running Misconceptions is 387px at 34px / -0.8px, which is wider than a 360px
-   viewport. -2.4px tracking keeps the 34px size and fits a 360px hero with 4px of inset. */
+/* Running Misconceptions is 399.42px wide at 34px and the approved -0.8px tracking.
+   That is wider than a 390px phone, so the -2.4px tracking is removed and this one
+   title scales down only as far as needed to fit the viewport with a 4px inset:
+   about 32.5px at 390, 31.2px at 375, 30.0px at 360. 34px from about 408px up. */
 @media (max-width:900px){
   .ip-hero__copy h1.h1-pair{
-    letter-spacing:-2.4px;
     margin-left:-16px;
     margin-right:-16px;
     width:calc(100% + 32px);
     padding:0 4px;
-    box-sizing:border-box
+    box-sizing:border-box;
+    white-space:nowrap;
+    font-size:min(34px, calc((100vw - 8px) * 34 / 400.5))
   }
 }
 /* Keep the slash on the crumb it follows, so a wrap does not start with /. */
