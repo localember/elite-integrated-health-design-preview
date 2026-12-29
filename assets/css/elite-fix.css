@@ -20,21 +20,6 @@
 .ip-hero__copy h1{text-wrap:balance}
 /* Rule 5 only. Unused unless one word is wider than the hero column at 34px. */
 .ip-hero__copy h1.h1-step{font-size:clamp(var(--h1-floor),4vw,var(--h1-cap))}
-/* Running Misconceptions is 399.42px wide at 34px and the approved -0.8px tracking.
-   That is wider than a 390px phone, so the -2.4px tracking is removed and this one
-   title scales down only as far as needed to fit the viewport with a 4px inset:
-   about 32.5px at 390, 31.2px at 375, 30.0px at 360. 34px from about 408px up. */
-@media (max-width:900px){
-  .ip-hero__copy h1.h1-pair{
-    margin-left:-16px;
-    margin-right:-16px;
-    width:calc(100% + 32px);
-    padding:0 4px;
-    box-sizing:border-box;
-    white-space:nowrap;
-    font-size:min(34px, calc((100vw - 8px) * 34 / 400.5))
-  }
-}
 /* Keep the slash on the crumb it follows, so a wrap does not start with /. */
 .ip-crumb li+li::before{content:none}
 .ip-crumb li:not(:last-child)::after{content:"/";color:#64748b}
