@@ -325,6 +325,9 @@ ul{margin:0;padding:0;list-style:none}
 .foot-brand p{margin:16px 0 14px;max-width:320px;line-height:1.7}
 .foot-brand address{font-style:normal;line-height:1.7}
 .foot-brand address a{display:inline-flex;align-items:center;min-height:36px}
+.foot-brand address a + a{margin-left:14px}
+.foot-brand .hours{margin-top:14px}
+.foot-brand .foot-social{display:flex;flex-wrap:wrap;column-gap:16px;margin-top:8px}
 .hours li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 .hours b{color:#e2e8f0;font-weight:500}
 .conds-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
