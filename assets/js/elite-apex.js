@@ -2,21 +2,8 @@
 (function () {
   "use strict";
 
-  /* 1. Mobile navigation toggle */
-  var menuBtn = document.querySelector(".menu-btn");
-  var nav = document.getElementById("site-nav");
-  if (menuBtn && nav) {
-    menuBtn.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        nav.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
+  /* 1. Mobile navigation toggle
+     Disabled. assets/js/elite-nav.js owns .menu-btn and #mob-drawer. */
 
   /* 2. Sticky dark-to-white shrinking header */
   var header = document.querySelector(".site-header");

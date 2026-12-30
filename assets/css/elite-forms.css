@@ -1,0 +1,77 @@
+/* Contact and attorney forms. Uses the Apex tokens already on the page. */
+
+.ei-form{
+  display:grid;
+  gap:16px;
+  margin:8px 0 28px;
+  max-width:640px;
+}
+.ei-field{
+  display:grid;
+  gap:6px;
+}
+.ei-field label{
+  font-family:var(--text);
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.3;
+}
+.ei-req{color:var(--blue-deep)}
+.ei-field input,
+.ei-field textarea{
+  width:100%;
+  margin:0;
+  font-family:var(--text);
+  font-size:16px;
+  line-height:1.4;
+  color:var(--ink);
+  background:#fff;
+  border:1.5px solid #64748b;
+  border-radius:10px;
+  padding:12px 14px;
+  min-height:48px;
+}
+.ei-field textarea{
+  min-height:140px;
+  resize:vertical;
+}
+.ei-field input::placeholder,
+.ei-field textarea::placeholder{color:#4b5563;opacity:1}
+.ei-field input:focus-visible,
+.ei-field textarea:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:2px;
+  border-color:var(--blue-deep);
+}
+.ei-form .btn{
+  justify-self:start;
+  min-width:160px;
+  min-height:48px;
+}
+.ei-form__status{
+  margin:0;
+  padding:12px 14px;
+  border-radius:10px;
+  background:#fef2f2;
+  border:1px solid #fecaca;
+  color:#7f1d1d;
+  font-size:16px;
+  line-height:1.5;
+}
+.ei-form__status[hidden]{display:none}
+.ei-hp{
+  position:absolute;
+  left:-9999px;
+  width:0;
+  height:0;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+}
+@media (max-width:600px){
+  .ei-form .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ei-form .btn{transition:none}
+}
