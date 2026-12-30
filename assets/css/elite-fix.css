@@ -50,3 +50,16 @@
   .ip-figs--2:has(.ip-fig--land){grid-template-columns:1fr}
   .ip-figs{gap:12px;margin:24px auto}
 }
+
+.hero h1{text-wrap:balance}
+.ip-prose iframe,
+.ip-video iframe{
+  display:block;
+  width:100%;
+  max-width:100%;
+  aspect-ratio:16/9;
+  height:auto;
+  border:0;
+  margin:24px 0;
+  background:#0f1720;
+}
