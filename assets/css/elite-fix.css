@@ -63,3 +63,21 @@
   margin:24px 0;
   background:#0f1720;
 }
+
+/* JAN-61g inner-page layouts, from the approved spec. */
+.ip-hero--exercise .ip-hero__media iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:0;background:#0f1720}
+@media (min-width:901px){.ip-hero--exercise .ip-hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ip-hero--bio .ip-hero__media{width:min(100%,340px);margin-inline:auto;aspect-ratio:4/5}
+.ip-hero--bio .ip-hero__media img{height:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top}
+.ip-hero--simple,.ip-hero--blog{padding:32px 0 40px}
+.ip-hero--simple .ip-hero__grid,.ip-hero--blog .ip-hero__grid{grid-template-columns:minmax(0,1fr)}
+.ip-hero--simple .ip-hero__media,.ip-hero--simple .ip-hero__cta,.ip-hero--blog .ip-hero__media,.ip-hero--blog .ip-hero__cta{display:none}
+.ip-hero--simple .ip-hero__lead,.ip-hero--blog .ip-hero__lead{display:none}
+.ip-hero--keep-lead .ip-hero__lead{display:block;max-width:760px;margin-bottom:0}
+.ip-hero--simple .ip-crumb,.ip-hero--blog .ip-crumb{margin-bottom:14px}
+.ip-hero--simple .ip-hero__copy h1,.ip-hero--blog .ip-hero__copy h1{margin-bottom:0}
+.ip-dup-head{display:none}
+.ip-dup-title{display:none}
+.ip-fig--hero{max-width:760px}
+@media (max-width:600px){.ip-hero--simple,.ip-hero--blog{padding:22px 0 30px}}
+.ip-prose a{overflow-wrap:anywhere}
