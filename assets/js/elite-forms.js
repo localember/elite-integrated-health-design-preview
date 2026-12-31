@@ -31,6 +31,9 @@
       }
 
       var params = new URLSearchParams(window.location.search);
+      var formKey = form.id === "contact-form" ? "contact"
+        : form.id === "schedule-form" ? "request-a-call"
+        : "";
       var payload = {
         name: String(form.elements.name.value || "").trim(),
         email: String(form.elements.email.value || "").trim(),
@@ -38,6 +41,10 @@
         message: String(form.elements.message.value || "").trim(),
         utm_source: params.get("utm_source") || ""
       };
+      if (formKey) {
+        payload.form = formKey;
+        payload.page = window.location.pathname;
+      }
 
       busy = true;
       if (button) {
