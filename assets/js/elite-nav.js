@@ -100,6 +100,7 @@
   function openMobileDrawer() {
     if (!drawer || !menuBtn) return;
     drawer.classList.add("is-open");
+    document.body.classList.add("nav-open");
     drawer.setAttribute("aria-hidden", "false");
     menuBtn.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
@@ -109,6 +110,7 @@
   function closeMobileDrawer(focusBtn) {
     if (!drawer || !menuBtn) return;
     drawer.classList.remove("is-open");
+    document.body.classList.remove("nav-open");
     drawer.setAttribute("aria-hidden", "true");
     menuBtn.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";

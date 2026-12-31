@@ -81,3 +81,16 @@
 .ip-fig--hero{max-width:760px}
 @media (max-width:600px){.ip-hero--simple,.ip-hero--blog{padding:22px 0 30px}}
 .ip-prose a{overflow-wrap:anywhere}
+
+/* Two-option booking block. Existing card border and radius tokens. */
+.book-options{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 28px;clear:both}
+.book-options__card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;min-width:0}
+.book-options__card h3{margin-top:0}
+.book-options__card .btn{clear:none}
+@media (max-width:700px){.book-options{grid-template-columns:1fr}}
+
+/* Doctible chat sits under the drawer and clears the last footer link on a phone. */
+#doctible-website-chat-root{position:relative;z-index:150}
+body.nav-open #doctible-website-chat-root,
+.mob-drawer.is-open ~ #doctible-website-chat-root{display:none !important}
+@media (max-width:600px){.site-footer{padding-bottom:84px}}

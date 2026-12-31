@@ -46,3 +46,28 @@
     entranceEls.forEach(function (el) { el.classList.add("is-in"); });
   }
 })();
+
+/* Doctible chat. Nothing is requested until the first interaction, with an idle fallback. */
+(function () {
+  var loaded = false;
+  function loadChat() {
+    if (loaded) return;
+    loaded = true;
+    var s = document.createElement("script");
+    s.src = "https://cdn.doctible.com/website_chat.js";
+    s.setAttribute("data-location", "CC6BDD797FE7FD8B");
+    s.setAttribute("data-api", "https://chirotouch.patientengagepro.com");
+    s.defer = true;
+    document.body.appendChild(s);
+  }
+  ["pointerdown", "scroll", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, loadChat, { once: true, passive: true });
+  });
+  window.addEventListener("load", function () {
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(loadChat, { timeout: 4000 });
+    } else {
+      setTimeout(loadChat, 4000);
+    }
+  });
+})();
