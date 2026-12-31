@@ -49,10 +49,180 @@
 
 /* Doctible chat. Nothing is requested until the first interaction, with an idle fallback. */
 (function () {
+  "use strict";
   var loaded = false;
+  var chatEnhanced = false;
+  var CTA_SELECTOR = 'a.btn, button.btn, .btn, button[type="submit"], input[type="submit"], a[href^="tel:"][class*="btn"], form button:not([type="button"])';
+
+  function enhanceChatWidget(root) {
+    if (chatEnhanced || !root || !root.shadowRoot) return false;
+    var sr = root.shadowRoot;
+    var fab = sr.querySelector(".dwc-fab");
+    var panel = sr.querySelector(".dwc-panel");
+    if (!fab || !panel) return false;
+    chatEnhanced = true;
+
+    if (!sr.querySelector("style[data-elite-chat-fix]")) {
+      var st = document.createElement("style");
+      st.setAttribute("data-elite-chat-fix", "1");
+      st.textContent =
+        "@media (max-width: 600px) {" +
+        "  button.dwc-fab {" +
+        "    width: 52px;" +
+        "    height: 52px;" +
+        "    right: 12px;" +
+        "    bottom: 12px;" +
+        "    transition: opacity 0.12s ease, visibility 0s linear 0s;" +
+        "  }" +
+        "  button.dwc-fab.is-cta-obscured {" +
+        "    opacity: 0;" +
+        "    visibility: hidden;" +
+        "    pointer-events: none;" +
+        "    transition: opacity 0.12s ease, visibility 0s linear 0.12s;" +
+        "  }" +
+        "  div.dwc-panel {" +
+        "    right: 12px;" +
+        "    bottom: 76px;" +
+        "    max-width: calc(100vw - 24px);" +
+        "  }" +
+        "}" +
+        "@media (max-width: 600px) and (prefers-reduced-motion: reduce) {" +
+        "  button.dwc-fab {" +
+        "    transition: none;" +
+        "  }" +
+        "}";
+      sr.appendChild(st);
+    }
+
+    var rafId = 0;
+    var settleTimer = 0;
+    var PAD = 4;
+
+    function isPanelOpen() {
+      return window.getComputedStyle(panel).display !== "none";
+    }
+
+    function setObscured(hide) {
+      if (hide) {
+        if (!fab.classList.contains("is-cta-obscured")) {
+          fab.classList.add("is-cta-obscured");
+          fab.setAttribute("aria-hidden", "true");
+          fab.setAttribute("tabindex", "-1");
+        }
+      } else {
+        if (fab.classList.contains("is-cta-obscured")) {
+          fab.classList.remove("is-cta-obscured");
+          fab.removeAttribute("aria-hidden");
+          fab.removeAttribute("tabindex");
+        }
+      }
+    }
+
+    function checkOverlap() {
+      rafId = 0;
+      if (window.innerWidth > 600 || isPanelOpen()) {
+        setObscured(false);
+        return;
+      }
+      var fr = fab.getBoundingClientRect();
+      if (fr.width <= 0 || fr.height <= 0) {
+        setObscured(false);
+        return;
+      }
+      var fLeft = fr.left - PAD;
+      var fRight = fr.right + PAD;
+      var fTop = fr.top - PAD;
+      var fBottom = fr.bottom + PAD;
+
+      var ctas = document.querySelectorAll(CTA_SELECTOR);
+      var obscured = false;
+      for (var i = 0; i < ctas.length; i++) {
+        var el = ctas[i];
+        var r = el.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) continue;
+        if (r.right <= fLeft || r.left >= fRight || r.bottom <= fTop || r.top >= fBottom) continue;
+        if (el.closest('[aria-hidden="true"], .mob-drawer:not(.is-open), .mega-panel:not(.is-open)')) continue;
+        var cs = window.getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") continue;
+        obscured = true;
+        break;
+      }
+      setObscured(obscured);
+    }
+
+    function scheduleCheck() {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(checkOverlap);
+    }
+
+    function onViewportChange() {
+      scheduleCheck();
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(scheduleCheck, 120);
+    }
+
+    window.addEventListener("scroll", onViewportChange, { passive: true });
+    window.addEventListener("resize", onViewportChange, { passive: true });
+    window.addEventListener("orientationchange", onViewportChange);
+    document.addEventListener("transitionend", scheduleCheck, { passive: true });
+
+    if ("MutationObserver" in window) {
+      var panelMo = new MutationObserver(scheduleCheck);
+      panelMo.observe(panel, { attributes: true, attributeFilter: ["style", "class"] });
+    }
+
+    checkOverlap();
+    setTimeout(scheduleCheck, 150);
+    return true;
+  }
+
+  function watchForChatRoot() {
+    var existing = document.getElementById("doctible-website-chat-root");
+    if (existing && enhanceChatWidget(existing)) return;
+
+    var mo = null;
+    var pollTimer = 0;
+    var tries = 0;
+
+    function stopWatching() {
+      if (mo) {
+        mo.disconnect();
+        mo = null;
+      }
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = 0;
+      }
+    }
+
+    function tryEnhance() {
+      var el = document.getElementById("doctible-website-chat-root");
+      if (el && enhanceChatWidget(el)) {
+        stopWatching();
+        return true;
+      }
+      return false;
+    }
+
+    if ("MutationObserver" in window && document.body) {
+      mo = new MutationObserver(function () {
+        tryEnhance();
+      });
+      mo.observe(document.body, { childList: true });
+    }
+
+    pollTimer = setInterval(function () {
+      tries += 1;
+      if (tryEnhance() || tries >= 80) {
+        stopWatching();
+      }
+    }, 250);
+  }
+
   function loadChat() {
     if (loaded) return;
     loaded = true;
+    watchForChatRoot();
     var s = document.createElement("script");
     s.src = "https://cdn.doctible.com/website_chat.js";
     s.setAttribute("data-location", "CC6BDD797FE7FD8B");
